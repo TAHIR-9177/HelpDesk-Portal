@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | HelpDesk</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <style>
+        .details-page {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .details-page .sidebar {
+            width: 250px;
+            min-width: 250px;
+            min-height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .details-page .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .details-page .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #2563eb;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .details-page .brand p {
+            color: #9ca3af;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .details-page .menu-heading {
+            font-size: 11px;
+            color: #9ca3af;
+            letter-spacing: 1.5px;
+            margin: 0 0 15px 12px;
+        }
+
+        .details-page .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .details-page .sidebar-menu a {
+            padding: 13px 14px;
+            color: #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .details-page .sidebar-menu a:hover,
+        .details-page .sidebar-menu a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .details-page .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .details-page .profile {
+            border-top: 1px solid #374151;
+            padding: 20px 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .details-page .profile-icon {
+            width: 38px;
+            height: 38px;
+            background: #374151;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+        }
+
+        .details-page .profile strong,
+        .details-page .profile small {
+            display: block;
+        }
+
+        .details-page .profile strong {
+            font-size: 13px;
+            color: white;
+        }
+
+        .details-page .profile small {
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .details-page .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 35px 40px;
+        }
+
+        .details-page .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .details-page .page-header h1 {
+            font-size: 28px;
+            color: #111827;
+            margin-bottom: 7px;
+        }
+
+        .details-page .page-header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .ticket-overview {
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .ticket-overview-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .ticket-overview .ticket-id {
+            color: #bfdbfe;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .ticket-overview h2 {
+            font-size: 25px;
+            margin-top: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .ticket-overview .status-badge {
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .ticket-overview .status-open {
+            color: #b45309;
+        }
+
+        .ticket-overview .status-progress {
+            color: #1d4ed8;
+        }
+
+        .ticket-overview .status-resolved {
+            color: #15803d;
+        }
+
+        .details-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .details-section-title {
+            font-size: 18px;
+            color: #111827;
+            margin-bottom: 20px;
+        }
+
+        .description-box {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .description-box label,
+        .detail-item label {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .description-box p {
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            padding: 18px;
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .detail-item span {
+            color: #1e293b;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px !important;
+            font-weight: 700 !important;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #dc2626 !important;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #b45309 !important;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #15803d !important;
+        }
+
+        .details-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        /* Ticket Activity Timeline */
+        .activity-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 28px;
+            margin-top: 25px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .activity-list {
+            margin-top: 25px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 16px;
+            position: relative;
+            padding-bottom: 28px;
+        }
+
+        .activity-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .activity-marker {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 50%;
+            background: #dbeafe;
+            color: #2563eb;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .activity-item:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 17px;
+            top: 36px;
+            bottom: 0;
+            width: 2px;
+            background: #e5e7eb;
+        }
+
+        .activity-content {
+            flex: 1;
+            min-width: 0;
+            padding-top: 2px;
+        }
+
+        .activity-content h3 {
+            color: #1e293b;
+            font-size: 14px;
+            margin-bottom: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-content p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 6px;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-content small {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .empty-activity {
+            padding: 22px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            color: #64748b;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .details-page .sidebar {
+                width: 220px;
+                min-width: 220px;
+            }
+
+            .details-page .main-content {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .details-page {
+                flex-direction: column;
+            }
+
+            .details-page .sidebar {
+                width: 100%;
+                min-width: 0;
+                min-height: auto;
+            }
+
+            .details-page .brand {
+                margin-bottom: 25px;
+            }
+
+            .details-page .sidebar-bottom {
+                margin-top: 25px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-page .main-content {
+                padding: 22px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="details-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div>
+                <h2>HelpDesk</h2>
+                <p>Support Portal</p>
+            </div>
+        </div>
+
+        <div class="menu-heading">WORKSPACE</div>
+
+        <nav class="sidebar-menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/tickets" class="active">All Tickets</a>
+            <a href="/admin/employees">Employee Management</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin Account</small>
+                </div>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <h1>Ticket Details</h1>
+                <p>View complete information about this support request.</p>
+            </div>
+
+            <a href="/tickets" class="back-btn">
+                ← Back to Tickets
+            </a>
+        </header>
+
+        <!-- Ticket Overview -->
+        <section class="ticket-overview">
+
+            <div class="ticket-overview-top">
+
+                <div>
+                    <span class="ticket-id"
+                          th:text="'TICKET #' + ${ticket.id}">
+                        TICKET #1
+                    </span>
+
+                    <h2 th:text="${ticket.title}">
+                        Ticket Title
+                    </h2>
+                </div>
+
+                <span class="status-badge"
+                      th:text="${ticket.status}"
+                      th:classappend="${ticket.status == 'OPEN'} ? ' status-open' :
+                      (${ticket.status == 'IN_PROGRESS'} ? ' status-progress' : ' status-resolved')">
+                    OPEN
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Ticket Information -->
+        <section class="details-card">
+
+            <h2 class="details-section-title">
+                Ticket Information
+            </h2>
+
+            <div class="description-box">
+
+                <label>Issue Description</label>
+
+                <p th:text="${ticket.description}">
+                    Ticket description goes here.
+                </p>
+
+            </div>
+
+            <h2 class="details-section-title">
+                Additional Information
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Priority</label>
+
+                    <span class="priority-badge"
+                          th:text="${ticket.priority}"
+                          th:classappend="${ticket.priority == 'HIGH'} ? ' priority-high' :
+                          (${ticket.priority == 'MEDIUM'} ? ' priority-medium' : ' priority-low')">
+                        MEDIUM
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created By</label>
+
+                    <span th:text="${ticket.createdBy}">
+                        Employee
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <label>Assigned To</label>
+
+                    <span th:if="${ticket.assignedTo != null and !ticket.assignedTo.isEmpty()}"
+                          th:text="${ticket.assignedTo}">
+                        ITSupport
+                    </span>
+
+                    <span th:if="${ticket.assignedTo == null or ticket.assignedTo.isEmpty()}">
+                        Not Assigned
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <label>Created At</label>
+
+                    <span th:text="${ticket.createdAt != null ? #temporals.format(ticket.createdAt, 'dd-MM-yyyy HH:mm') : 'Not available'}">
+                        Date
+                    </span>
+                </div>
+
+                <div class="detail-item">
+                    <label>Ticket ID</label>
+
+                    <span th:text="${ticket.id}">
+                        1
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="details-footer">
+                <a href="/tickets" class="back-btn">
+                    Back to All Tickets
+                </a>
+            </div>
+
+        </section>
+
+        <!-- Ticket Activity History -->
+        <section class="activity-card">
+
+            <h2 class="details-section-title">
+                Ticket Activity History
+            </h2>
+
+            <div class="empty-activity"
+                 th:if="${#lists.isEmpty(activities)}">
+                No activity history available for this ticket yet.
+            </div>
+
+            <div class="activity-list"
+                 th:if="${not #lists.isEmpty(activities)}">
+
+                <div class="activity-item"
+                     th:each="activity : ${activities}">
+
+                    <div class="activity-marker">
+                        ✓
+                    </div>
+
+                    <div class="activity-content">
+
+                        <h3 th:text="${activity.action}">
+                            Ticket created
+                        </h3>
+
+                        <p>
+                            Performed by:
+                            <strong th:text="${activity.performedBy}">
+                                Admin
+                            </strong>
+                        </p>
+
+                        <small th:text="${activity.createdAt != null ? #temporals.format(activity.createdAt, 'dd-MM-yyyy HH:mm') : 'Date not available'}">
+                            Date and time
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

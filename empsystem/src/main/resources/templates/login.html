@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | HelpDesk Portal</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            padding: 25px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(15, 23, 42, 0.12);
+        }
+
+        /* LEFT PANEL */
+
+        .welcome-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: white;
+            background: linear-gradient(145deg, #0f172a, #172554 55%, #1d4ed8);
+        }
+
+        .welcome-panel::before {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            right: -150px;
+            top: -120px;
+            box-shadow:
+                0 0 0 35px rgba(255,255,255,0.025),
+                0 0 0 70px rgba(255,255,255,0.025);
+        }
+
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(59,130,246,0.18);
+            filter: blur(70px);
+            border-radius: 50%;
+            left: -100px;
+            bottom: -100px;
+        }
+
+        .brand,
+        .welcome-content,
+        .welcome-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: #3b82f6;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px rgba(59,130,246,0.35);
+        }
+
+        .brand-name h2 {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-name p {
+            color: #bfdbfe;
+            font-size: 11px;
+            margin-top: 4px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .welcome-content {
+            margin-top: 60px;
+            margin-bottom: 60px;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08);
+            border-radius: 30px;
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            margin-bottom: 27px;
+        }
+
+        .welcome-content h1 {
+            font-size: 43px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 22px;
+        }
+
+        .welcome-content h1 span {
+            color: #60a5fa;
+        }
+
+        .welcome-content > p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.9;
+            max-width: 380px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 38px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #e2e8f0;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: grid;
+            place-items: center;
+            color: #93c5fd;
+            font-size: 17px;
+        }
+
+        .welcome-footer {
+            color: #94a3b8;
+            font-size: 11px;
+            border-top: 1px solid rgba(255,255,255,0.13);
+            padding-top: 20px;
+        }
+
+        /* RIGHT PANEL */
+
+        .form-panel {
+            padding: 65px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 35px;
+        }
+
+        .form-heading .small-heading {
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .form-heading h2 {
+            font-size: 31px;
+            color: #0f172a;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.7;
+        }
+
+        .login-error {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            font-size: 12px;
+        }
+
+        .login-logout {
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 17px;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 51px;
+            padding: 0 45px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            font-family: inherit;
+            color: #0f172a;
+            transition: 0.25s;
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-group input:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .toggle-password:hover {
+            color: #2563eb;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg, #2563eb, #1d4ed8);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 8px 18px rgba(37,99,235,0.22);
+            transition: 0.25s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(37,99,235,0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 28px;
+        }
+
+        .security-note span {
+            color: #16a34a;
+        }
+
+        .form-bottom {
+            margin-top: 45px;
+            padding-top: 22px;
+            border-top: 1px solid #f1f5f9;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+            .login-wrapper {
+                max-width: 550px;
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                min-height: 280px;
+                padding: 35px;
+            }
+
+            .welcome-content {
+                margin: 45px 0 10px;
+            }
+
+            .welcome-content h1 {
+                font-size: 32px;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .welcome-footer {
+                margin-top: 35px;
+            }
+
+            .form-panel {
+                padding: 45px 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 12px;
+            }
+
+            .login-wrapper {
+                border-radius: 16px;
+            }
+
+            .welcome-panel {
+                padding: 28px 25px;
+            }
+
+            .welcome-content h1 {
+                font-size: 28px;
+            }
+
+            .form-panel {
+                padding: 35px 25px;
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-wrapper">
+
+        <!-- LEFT WELCOME PANEL -->
+
+        <section class="welcome-panel">
+
+            <div class="brand">
+
+                <div class="brand-icon">H</div>
+
+                <div class="brand-name">
+                    <h2>HelpDesk</h2>
+                    <p>Support Portal</p>
+                </div>
+
+            </div>
+
+            <div class="welcome-content">
+
+                <span class="welcome-tag">
+                    YOUR IT SUPPORT CENTER
+                </span>
+
+                <h1>
+                    Support made<br>
+                    <span>simple & smarter.</span>
+                </h1>
+
+                <p>
+                    One platform to manage support requests,
+                    connect employees with IT professionals,
+                    and keep your workplace running smoothly.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <span>Track and manage support tickets</span>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <span>Faster IT support and resolution</span>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">🔔</div>
+                        <span>Real-time ticket notifications</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="welcome-footer">
+                © 2026 HelpDesk Portal. All rights reserved.
+            </div>
+
+        </section>
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <section class="form-panel">
+
+            <div class="form-heading">
+
+                <p class="small-heading">
+                    ACCOUNT ACCESS
+                </p>
+
+                <h2>Welcome back!</h2>
+
+                <p>
+                    Please enter your account details to access
+                    your HelpDesk workspace.
+                </p>
+
+            </div>
+
+            <!-- Login Error -->
+
+            <div th:if="${param.error}" class="login-error">
+                Invalid username or password. Please try again.
+            </div>
+
+            <!-- Logout Message -->
+
+            <div th:if="${param.logout}" class="login-logout">
+                You have been logged out successfully.
+            </div>
+
+            <!-- Login Form -->
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">👤</span>
+
+                        <input type="text"
+                               id="username"
+                               name="username"
+                               placeholder="Enter your username"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">🔒</span>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                onclick="togglePasswordVisibility()">
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Sign In to HelpDesk →
+                </button>
+
+            </form>
+
+            <div class="security-note">
+                <span>●</span>
+                Secure login protected by Spring Security
+            </div>
+
+            <div class="form-bottom">
+                Need assistance? Contact your system administrator.
+                <br>
+                HelpDesk Support Portal
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePasswordVisibility() {
+
+        const passwordInput = document.getElementById("password");
+        const toggleButton = document.getElementById("togglePassword");
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+            toggleButton.textContent = "HIDE";
+
+        } else {
+
+            passwordInput.type = "password";
+            toggleButton.textContent = "SHOW";
+
+        }
+    }
+</script>
+
+</body>
+</html>

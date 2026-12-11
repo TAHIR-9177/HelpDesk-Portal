@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support Dashboard - HelpDesk</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <style>
+        .welcome-banner {
+            background: linear-gradient(120deg, #172554, #2563eb);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-banner h2 {
+            margin: 0 0 8px;
+            font-size: 25px;
+        }
+
+        .welcome-banner p {
+            margin: 0;
+            opacity: 0.85;
+        }
+
+        .stat-card {
+            border-radius: 14px;
+            padding: 22px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin: 14px 0 0;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .section-header {
+            margin-bottom: 22px;
+        }
+
+        .section-header h2 {
+            margin-bottom: 6px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table-container table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .table-container th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 15px 12px;
+            text-align: left;
+        }
+
+        .table-container td {
+            padding: 16px 12px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        .table-container tr:hover {
+            background: #f8fafc;
+        }
+
+        .ticket-title {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .status-update-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-update-form select {
+            min-width: 125px;
+            padding: 9px;
+            border: 1px solid #dbe1ea;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .status-update-form button {
+            padding: 9px 14px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .status-update-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .priority-high {
+            color: #dc2626;
+            background: #fee2e2;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-medium {
+            color: #b45309;
+            background: #fef3c7;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-low {
+            color: #15803d;
+            background: #dcfce7;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-open,
+        .status-progress,
+        .status-resolved {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-open {
+            color: #b45309;
+            background: #fef3c7;
+        }
+
+        .status-progress {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .status-resolved {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .empty-state p {
+            color: #64748b;
+        }
+
+        .profile-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Notifications Button */
+        .notification-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            background: #eef4ff;
+            color: #2563eb;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .notification-btn:hover {
+            background: #dbeafe;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-banner {
+                padding: 22px;
+            }
+
+            .stats-container {
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div>
+                <h2>HelpDesk</h2>
+                <p>Support Portal</p>
+            </div>
+        </div>
+
+        <div class="menu-heading">WORKSPACE</div>
+
+        <nav class="sidebar-menu">
+
+            <a href="/it-support/dashboard" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="/it-support/dashboard#my-tickets">
+                <span>▤</span> My Assigned Tickets
+            </a>
+
+            <a th:href="@{/notifications}">
+    <span>🔔</span>
+    Notifications
+    <span th:if="${unreadCount > 0}"
+          th:text="${unreadCount}"
+          style="background: red; color: white; border-radius: 50%;
+                 padding: 2px 7px; font-size: 12px; margin-left: 5px;">
+    </span>
+</a>
+
+        </nav>
+
+        <!-- Profile and Logout -->
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+                <div class="profile-icon">IT</div>
+                <div>
+                    <strong th:text="${employeeName}">IT Support</strong>
+                    <small>IT Support Staff</small>
+                </div>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="page-header">
+
+            <div>
+                <h1>IT Support Dashboard</h1>
+                <p>Support Workspace / Dashboard</p>
+            </div>
+
+            <div class="header-actions">
+                <a th:href="@{/notifications}" class="notification-btn">
+                    🔔 Notifications
+                </a>
+            </div>
+
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <h2>
+                Welcome back,
+                <span th:text="${employeeName}">IT Support</span>!
+            </h2>
+            <p>
+                Manage your assigned tickets, track progress
+                and provide solutions to employee issues.
+            </p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Assigned</span>
+                    <div class="stat-icon">T</div>
+                </div>
+                <h2 th:text="${totalTickets}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Open Tickets</span>
+                    <div class="stat-icon">O</div>
+                </div>
+                <h2 th:text="${openTickets}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>In Progress</span>
+                    <div class="stat-icon">P</div>
+                </div>
+                <h2 th:text="${inProgressTickets}">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Resolved</span>
+                    <div class="stat-icon">✓</div>
+                </div>
+                <h2 th:text="${resolvedTickets}">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Assigned Tickets -->
+        <section class="content-card" id="my-tickets">
+
+            <div class="section-header">
+                <div>
+                    <h2>My Assigned Tickets</h2>
+                    <p>Review and update tickets assigned by the Admin.</p>
+                </div>
+            </div>
+
+            <div class="table-container"
+                 th:if="${not #lists.isEmpty(tickets)}">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Ticket Details</th>
+                            <th>Created By</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="ticket : ${tickets}">
+
+                            <td th:text="${'#' + ticket.id}">#1</td>
+
+                            <td>
+                                <span class="ticket-title"
+                                      th:text="${ticket.title}">
+                                    Ticket Title
+                                </span>
+                            </td>
+
+                            <td th:text="${ticket.createdBy}">
+                                Employee
+                            </td>
+
+                            <td>
+                                <span th:text="${ticket.priority}"
+                                      th:classappend="${ticket.priority == 'HIGH'} ? ' priority-high' :
+                                      (${ticket.priority == 'MEDIUM'} ? ' priority-medium' : ' priority-low')">
+                                    MEDIUM
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:text="${ticket.status}"
+                                      th:classappend="${ticket.status == 'OPEN'} ? ' status-open' :
+                                      (${ticket.status == 'IN_PROGRESS'} ? ' status-progress' : ' status-resolved')">
+                                    OPEN
+                                </span>
+                            </td>
+
+                            <td>
+                                <form class="status-update-form"
+                                      th:action="@{/it-support/update-status}"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           th:value="${ticket.id}">
+
+                                    <select name="status" required>
+                                        <option value="OPEN"
+                                                th:selected="${ticket.status == 'OPEN'}">
+                                            Open
+                                        </option>
+
+                                        <option value="IN_PROGRESS"
+                                                th:selected="${ticket.status == 'IN_PROGRESS'}">
+                                            In Progress
+                                        </option>
+
+                                        <option value="RESOLVED"
+                                                th:selected="${ticket.status == 'RESOLVED'}">
+                                            Resolved
+                                        </option>
+                                    </select>
+
+                                    <button type="submit">
+                                        Update
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state"
+                 th:if="${#lists.isEmpty(tickets)}">
+
+                <h3>No Assigned Tickets Yet</h3>
+
+                <p>
+                    You currently have no assigned tickets.
+                    Once the Admin assigns a ticket, it will
+                    appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

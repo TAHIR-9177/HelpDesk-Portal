@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | HelpDesk</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <style>
+        .details-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .detail-item p {
+            margin-top: 7px;
+            color: #555;
+        }
+
+        .feedback-option {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .feedback-option input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .feedback-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .feedback-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .feedback-result {
+            padding: 18px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            margin-top: 18px;
+        }
+
+        .activity-item {
+            border-left: 3px solid #2563eb;
+            padding: 5px 0 18px 18px;
+            margin-left: 8px;
+        }
+
+        .activity-item h3 {
+            font-size: 15px;
+        }
+
+        .activity-item p,
+        .activity-item small {
+            color: #666;
+        }
+
+        @media(max-width: 650px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">H</div>
+            <div>
+                <h2>HelpDesk</h2>
+                <span>Support Portal</span>
+            </div>
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <a th:href="@{/employee/dashboard}" class="nav-link">
+                ▦ My Dashboard
+            </a>
+
+            <a th:href="@{/employee/dashboard#my-tickets}" class="nav-link">
+                ▤ My Raised Tickets
+            </a>
+
+            <a th:href="@{/tickets/new}" class="nav-link">
+                ＋ Create Ticket
+            </a>
+
+            <a th:href="@{/notifications}" class="nav-link">
+                🔔 Notifications
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+                <div class="avatar">E</div>
+                <div>
+                    <strong th:text="${employeeName}">Employee</strong>
+                    <span>Regular Employee</span>
+                </div>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Ticket Details</h1>
+                <p>View your ticket progress and resolution details.</p>
+            </div>
+
+            <a th:href="@{/employee/dashboard}" class="primary-btn">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+        <!-- Success and Error Messages -->
+
+        <div th:if="${success}"
+             class="success-message"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="error-message"
+             th:text="${error}">
+        </div>
+
+        <!-- Ticket Information -->
+
+        <section class="details-card">
+
+            <h2 th:text="${ticket.title}">Ticket Title</h2>
+
+            <p th:text="${ticket.description}">
+                Ticket description
+            </p>
+
+            <hr style="margin:20px 0;">
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <strong>Ticket ID</strong>
+                    <p th:text="${ticket.id}">1</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Priority</strong>
+                    <p th:text="${ticket.priority}">MEDIUM</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Status</strong>
+                    <p th:text="${ticket.status}">OPEN</p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Assigned To</strong>
+                    <p th:text="${ticket.assignedTo != null ? ticket.assignedTo : 'Not assigned'}">
+                        IT Support
+                    </p>
+                </div>
+
+                <div class="detail-item">
+                    <strong>Created At</strong>
+                    <p th:text="${ticket.createdAt != null ? #temporals.format(ticket.createdAt, 'dd-MM-yyyy HH:mm') : 'Not available'}">
+                        Date
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Ticket Activity History -->
+
+        <section class="details-card">
+
+            <h2>Ticket Activity History</h2>
+
+            <div th:if="${#lists.isEmpty(activities)}">
+                <p>No activity available yet.</p>
+            </div>
+
+            <div th:each="activity : ${activities}"
+                 class="activity-item">
+
+                <h3 th:text="${activity.action}">
+                    Ticket created
+                </h3>
+
+                <p>
+                    Performed by:
+                    <strong th:text="${activity.performedBy}">Employee</strong>
+                </p>
+
+                <small th:text="${activity.createdAt != null ? #temporals.format(activity.createdAt, 'dd-MM-yyyy HH:mm') : 'Date not available'}">
+                    Date
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- Previously Submitted Feedback -->
+
+        <section class="details-card"
+                 th:if="${ticket.feedback != null}">
+
+            <h2>Your Resolution Feedback</h2>
+
+            <div class="feedback-result">
+
+                <h3 th:if="${ticket.feedback == 'YES'}">
+                    ✓ You confirmed that your issue was solved.
+                </h3>
+
+                <h3 th:if="${ticket.feedback == 'NO'}">
+                    ↻ You reported that your issue was not solved.
+                </h3>
+
+                <p>
+                    <strong>Your Comments:</strong>
+                </p>
+
+                <p th:text="${#strings.isEmpty(ticket.feedbackComments) ? 'No additional comments provided.' : ticket.feedbackComments}">
+                    Feedback comments
+                </p>
+
+                <p>
+                    <strong>Submitted At:</strong>
+                    <span th:text="${ticket.feedbackSubmittedAt != null ? #temporals.format(ticket.feedbackSubmittedAt, 'dd-MM-yyyy HH:mm') : 'Not available'}">
+                        Date
+                    </span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Employee Feedback Form -->
+
+        <section class="details-card"
+                 th:if="${ticket.status == 'RESOLVED' and ticket.feedback == null}">
+
+            <h2>Confirm Issue Resolution</h2>
+
+            <p>
+                IT Support has marked your issue as resolved.
+                Please confirm whether your problem has been solved.
+            </p>
+
+            <form th:action="@{/employee/tickets/feedback}"
+                  method="post">
+
+                <input type="hidden"
+                       name="ticketId"
+                       th:value="${ticket.id}">
+
+                <label class="feedback-option">
+
+                    <input type="radio"
+                           name="feedback"
+                           value="YES"
+                           required>
+
+                    <strong>Yes, my issue has been solved.</strong>
+
+                </label>
+
+                <label class="feedback-option">
+
+                    <input type="radio"
+                           name="feedback"
+                           value="NO"
+                           required>
+
+                    <strong>No, my issue is not solved.</strong>
+
+                </label>
+
+                <label for="feedbackComments">
+                    Additional Comments
+                </label>
+
+                <textarea id="feedbackComments"
+                          name="feedbackComments"
+                          class="feedback-textarea"
+                          placeholder="Share your feedback or explain the remaining issue..."></textarea>
+
+                <button type="submit" class="feedback-btn">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Waiting for Resolution -->
+
+        <section class="details-card"
+                 th:if="${ticket.status != 'RESOLVED' and ticket.feedback == null}">
+
+            <h2>Resolution Feedback</h2>
+
+            <p>
+                The feedback form will become available after
+                IT Support marks this ticket as RESOLVED.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

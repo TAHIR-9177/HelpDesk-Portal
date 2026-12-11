@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Form | HelpDesk</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">H</div>
+
+            <div>
+                <h2>HelpDesk</h2>
+                <span>Support Portal</span>
+            </div>
+        </div>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <!-- Admin Navigation -->
+        <nav class="sidebar-nav" th:if="${ticket.id != null}">
+
+            <a th:href="@{/dashboard}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a th:href="@{/tickets}" class="nav-link active">
+                ▤ All Tickets
+            </a>
+
+            <a th:href="@{/admin/employees}" class="nav-link">
+                👥 Employee Management
+            </a>
+
+        </nav>
+
+        <!-- Employee Navigation -->
+        <nav class="sidebar-nav" th:if="${ticket.id == null}">
+
+            <a th:href="@{/employee/dashboard}" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a th:href="@{/tickets/new}" class="nav-link active">
+                ＋ Create Ticket
+            </a>
+
+        </nav>
+
+        <!-- Profile and Logout -->
+        <div class="sidebar-bottom">
+
+            <div class="profile">
+                <div class="avatar"
+                     th:text="${ticket.id != null ? 'A' : 'E'}">
+                    E
+                </div>
+
+                <div>
+                    <strong th:text="${ticket.id != null ? 'Administrator' : 'Employee'}">
+                        Employee
+                    </strong>
+                    <span th:text="${ticket.id != null ? 'Company Head' : 'Regular Employee'}">
+                        Regular Employee
+                    </span>
+                </div>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    ↪ Logout
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <h1 th:text="${ticket.id != null ? 'Assign Ticket' : 'Create New Ticket'}">
+                    Create New Ticket
+                </h1>
+
+                <p th:text="${ticket.id != null ? 'Review the ticket and assign it to IT Support.' : 'Describe your issue and submit a support request.'}">
+                    Enter ticket information below.
+                </p>
+            </div>
+
+            <a th:if="${ticket.id != null}"
+               th:href="@{/tickets}"
+               class="primary-btn">
+                ← Back to Tickets
+            </a>
+
+            <a th:if="${ticket.id == null}"
+               th:href="@{/employee/dashboard}"
+               class="primary-btn">
+                ← Back to Dashboard
+            </a>
+
+        </header>
+
+        <!-- Ticket Form -->
+        <section class="form-card">
+
+            <!-- Employee: Create Ticket -->
+            <form th:if="${ticket.id == null}"
+                  th:action="@{/tickets/save}"
+                  method="post"
+                  th:object="${ticket}"
+                  class="ticket-form">
+
+                <!-- Ticket Title -->
+                <div class="form-group">
+
+                    <label for="title">Ticket Title</label>
+
+                    <input type="text"
+                           id="title"
+                           th:field="*{title}"
+                           placeholder="Enter ticket title"
+                           required>
+
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <textarea id="description"
+                              th:field="*{description}"
+                              rows="5"
+                              placeholder="Describe your issue in detail"
+                              required></textarea>
+
+                </div>
+
+                <!-- Priority -->
+                <div class="form-group">
+
+                    <label for="priority">Priority</label>
+
+                    <select id="priority"
+                            th:field="*{priority}"
+                            required>
+
+                        <option value="LOW">Low</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="HIGH">High</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="form-actions">
+
+                    <a th:href="@{/employee/dashboard}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="primary-btn">
+                        ＋ Create Ticket
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Admin: Review and Assign Ticket -->
+            <form th:if="${ticket.id != null}"
+                  th:action="@{/tickets/update-assignment}"
+                  method="post"
+                  th:object="${ticket}"
+                  class="ticket-form">
+
+                <input type="hidden" name="id" th:value="${ticket.id}">
+
+                <!-- Ticket Title -->
+                <div class="form-group">
+
+                    <label for="title">Ticket Title</label>
+
+                    <input type="text"
+                           id="title"
+                           th:field="*{title}"
+                           readonly>
+
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <textarea id="description"
+                              th:field="*{description}"
+                              rows="5"
+                              readonly></textarea>
+
+                </div>
+
+                <!-- Priority -->
+                <div class="form-group">
+
+                    <label for="priority">Priority</label>
+
+                    <input type="text"
+                           id="priority"
+                           th:value="${ticket.priority}"
+                           readonly>
+
+                </div>
+
+                <!-- Created By -->
+                <div class="form-group">
+
+                    <label for="createdBy">Raised By</label>
+
+                    <input type="text"
+                           id="createdBy"
+                           th:value="${ticket.createdBy}"
+                           readonly>
+
+                </div>
+
+                <!-- Assign IT Support -->
+                <div class="form-group">
+
+                    <label for="assignedTo">
+                        Assign To IT Support
+                    </label>
+
+                    <select id="assignedTo"
+                            name="assignedTo">
+
+                        <option value="">Not Assigned</option>
+
+                        <option th:each="employee : ${employees}"
+                                th:value="${employee.username}"
+                                th:text="${employee.username}"
+                                th:selected="${employee.username == ticket.assignedTo}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-actions">
+
+                    <a th:href="@{/tickets}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="primary-btn">
+                        Assign Ticket
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

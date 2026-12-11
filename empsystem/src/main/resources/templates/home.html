@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HelpDesk | IT Support Portal</title>
+
+    <link rel="stylesheet" th:href="@{/home.css}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">H</span>
+            <span>HelpDesk<span class="logo-highlight">.</span></span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#how-it-works">How It Works</a>
+        </nav>
+
+        <a th:href="@{/login}" class="login-btn">Login</a>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tagline">YOUR IT SUPPORT PARTNER</span>
+
+            <h1>
+                Your IT Support,<br>
+                <span>Simplified.</span>
+            </h1>
+
+            <p>
+                Experience smarter IT support with our HelpDesk portal.
+                Raise support tickets, track issues and get solutions
+                from our dedicated IT support team.
+            </p>
+
+            <div class="hero-buttons">
+                <a th:href="@{/login}" class="primary-btn">
+                    Get Started →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="hero-info">
+                <div>
+                    <strong>24/7</strong>
+                    <span>Support Portal Access</span>
+                </div>
+
+                <div>
+                    <strong>Easy</strong>
+                    <span>Ticket Management</span>
+                </div>
+
+                <div>
+                    <strong>Fast</strong>
+                    <span>Issue Tracking</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="support-card">
+
+                <div class="card-top">
+                    <div class="support-icon">🎧</div>
+                    <span class="online-status">● Online Support</span>
+                </div>
+
+                <h3>How can we help you?</h3>
+
+                <p>We're here to make your work easier.</p>
+
+                <div class="support-item">
+                    <span>🎫</span>
+                    <div>
+                        <strong>Raise a Ticket</strong>
+                        <small>Report your technical issue</small>
+                    </div>
+                </div>
+
+                <div class="support-item">
+                    <span>📋</span>
+                    <div>
+                        <strong>Track Your Ticket</strong>
+                        <small>Check your ticket status</small>
+                    </div>
+                </div>
+
+                <div class="support-item">
+                    <span>💬</span>
+                    <div>
+                        <strong>Get Assistance</strong>
+                        <small>Connect with IT support</small>
+                    </div>
+                </div>
+
+                <a th:href="@{/login}" class="card-button">
+                    Access HelpDesk →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+
+        <span class="section-label">ABOUT OUR PORTAL</span>
+
+        <h2>Making IT Support <span>Simple and Efficient</span></h2>
+
+        <p>
+            Our HelpDesk and Ticketing System provides a centralized
+            platform for employees to report technical problems and
+            for IT teams to manage, assign and resolve support requests.
+        </p>
+
+    </section>
+
+
+    <!-- Services Section -->
+    <section class="services section" id="services">
+
+        <span class="section-label">WHAT WE OFFER</span>
+
+        <h2>Everything You Need for IT Support</h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="service-icon">🎫</div>
+                <h3>Ticket Management</h3>
+                <p>Create and submit support tickets whenever you face a technical issue.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚡</div>
+                <h3>Quick Resolution</h3>
+                <p>IT Support staff can manage assigned tickets and work towards resolving them.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔔</div>
+                <h3>Real-Time Updates</h3>
+                <p>Stay informed about ticket assignments and status changes through notifications.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⭐</div>
+                <h3>Employee Feedback</h3>
+                <p>Share feedback after an issue is resolved and help improve support quality.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- How It Works Section -->
+    <section class="workflow section" id="how-it-works">
+
+        <span class="section-label">SIMPLE PROCESS</span>
+
+        <h2>How Our HelpDesk Works</h2>
+
+        <div class="workflow-grid">
+
+            <div class="workflow-card">
+                <span class="step-number">01</span>
+                <h3>Raise a Ticket</h3>
+                <p>Employees report their technical issues through the portal.</p>
+            </div>
+
+            <div class="workflow-card">
+                <span class="step-number">02</span>
+                <h3>Assign Ticket</h3>
+                <p>Admin reviews the request and assigns it to IT Support.</p>
+            </div>
+
+            <div class="workflow-card">
+                <span class="step-number">03</span>
+                <h3>Resolve Issue</h3>
+                <p>IT Support investigates and works on resolving the issue.</p>
+            </div>
+
+            <div class="workflow-card">
+                <span class="step-number">04</span>
+                <h3>Submit Feedback</h3>
+                <p>Employees confirm the resolution and share their feedback.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-logo">HelpDesk<span>.</span></div>
+
+        <p>Your IT Support, Simplified.</p>
+
+        <p class="copyright">
+            © 2026 HelpDesk & Ticketing System Portal. All rights reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
